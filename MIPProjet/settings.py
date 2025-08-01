@@ -16,7 +16,8 @@ import os
 from dotenv import load_dotenv
 
 # Charge le fichier .env
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent  # racine projet
+load_dotenv(BASE_DIR / '.env')
 
 
 
@@ -45,7 +46,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ['djouma.pythonanywhere.com']
 
 #ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '').split(',')
 
@@ -63,7 +64,7 @@ INSTALLED_APPS = [
     'cabinet',
     'Partenaire',
     'Dossier',
-    'Avocat.apps.AvocatConfig', 
+    'Avocat.apps.AvocatConfig',
     'Client.apps.ClientConfig',
     'Utilisateur.apps.UtilisateurConfig',
     'Audience',
@@ -79,8 +80,9 @@ INSTALLED_APPS = [
     'HistoriqueStatut',
     'JournalActivite',
     'app',
-    
-    
+    'Realisation',
+
+
 ]
 
 MIDDLEWARE = [

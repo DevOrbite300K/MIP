@@ -39,7 +39,8 @@ urlpatterns = [
     path("paiement/", include("Paiement.urls")),
     path("message/", include("Message.urls")),
     path("HistoriqueStatut/", include("HistoriqueStatut.urls")),
-    path("journalactivite/", include("JournalActivite.urls"))
+    path("journalactivite/", include("JournalActivite.urls")),
+    path("realisation/", include("Realisation.urls")),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

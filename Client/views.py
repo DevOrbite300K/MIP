@@ -2,16 +2,16 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from .models import Client
 from .forms import CustomUserCreationFormClient, ClientForm
-from django.shortcuts import render
-from django.http import HttpResponseRedirect, HttpResponseForbidden
+#from django.shortcuts import render
+#from django.http import HttpResponseRedirect, HttpResponseForbidden
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
 class ClientListView(LoginRequiredMixin, UserPassesTestMixin, ListView):
     model = Client
-    template_name = 'listeclient.html'
+    template_name = 'listeClient2.html'
     context_object_name = 'clients'
     paginate_by = 10
-    
+
     def test_func(self):
         return self.request.user.is_superuser or getattr(self.request.user, 'role', None) == 'admin'
     def handle_no_permission(self):
@@ -21,10 +21,10 @@ class ClientDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
     model = Client
     template_name = 'detailClient.html'
     context_object_name = 'client'
-    
+
     def test_func(self):
         return self.request.user.is_superuser or getattr(self.request.user, 'role', None) == 'admin'
-    
+
     def handle_no_permission(self):
         return HttpResponseForbidden("Vous n'avez pas accès à cette page.")
 
@@ -33,7 +33,7 @@ class ClientCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     form_class = CustomUserCreationFormClient
     template_name = 'formClient.html'
     success_url = reverse_lazy('listeclient')
-    
+
     def test_func(self):
         return self.request.user.is_superuser or getattr(self.request.user, 'role', None) == 'admin'
     def handle_no_permission(self):
@@ -44,18 +44,18 @@ class ClientUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     form_class = ClientForm
     template_name = 'modifieClient.html'
     success_url = reverse_lazy('listeclient')
-    
+
     def test_func(self):
         return self.request.user.is_superuser or getattr(self.request.user, 'role', None) == 'admin'
     def handle_no_permission(self):
         return HttpResponseForbidden("Vous n'avez pas accès à cette page.")
-    
+
 
 class ClientDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Client
     template_name = 'confirmSuppressionClient.html'
     success_url = reverse_lazy('listeclient')
-    
+
     def test_func(self):
         return self.request.user.is_superuser or getattr(self.request.user, 'role', None) == 'admin'
     def handle_no_permission(self):
@@ -147,7 +147,7 @@ class ClientCommentCreateView(LoginRequiredMixin, CreateView):
     fields = ['message', 'dossier']
     template_name = 'accessClient/messageClient.html'
     success_url = reverse_lazy('mesdossiersclient')
-    
+
     def get_form(self, form_class=None):
         form = super().get_form(form_class)
         form.fields['message'].widget.attrs.update({
@@ -162,16 +162,16 @@ class ClientCommentCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         if not self.request.user.is_client():
             return HttpResponseForbidden("Action non autorisée.")
-        
+
         dossier = form.cleaned_data['dossier']
         client = get_object_or_404(Client, utilisateur=self.request.user)
 
         if not dossier.clients.filter(id=client.id).exists():
             return HttpResponseForbidden("Ce dossier ne vous concerne pas.")
-        
+
         form.instance.utilisateur = self.request.user
         return super().form_valid(form)
-    
+
     def get_initial(self):
         initial = super().get_initial()
         dossier_id = self.request.GET.get('dossier')
@@ -180,7 +180,7 @@ class ClientCommentCreateView(LoginRequiredMixin, CreateView):
         return initial
 
 
-#### modifier les infos du client actuellement connecter: 
+#### modifier les infos du client actuellement connecter:
 
 from django.views.generic.edit import UpdateView
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -191,22 +191,22 @@ class ClientProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = Client
     fields = ['adresse', 'telephone', 'photo', 'datenaissance']
     template_name = 'accessClient/modifierprofileclient.html'
-    success_url = reverse_lazy('mesdossiersclient') 
+    success_url = reverse_lazy('mesdossiersclient')
 
     def get_object(self, queryset=None):
         return get_object_or_404(Client, utilisateur=self.request.user)
-    
+
     def form_valid(self, form):
 
         return super().form_valid(form)
-    
+
     def get_form(self, form_class=None):
         form = super().get_form(form_class)
         form.fields['adresse'].widget.attrs.update({'class': 'form-control', 'placeholder': 'Votre adresse'})
         form.fields['telephone'].widget.attrs.update({'class': 'form-control', 'placeholder': 'Votre téléphone'})
         form.fields['photo'].widget.attrs.update({'class': 'form-control'})
         form.fields['datenaissance'].widget.attrs.update({'class': 'form-control'})
-        
+
         return form
 
 
@@ -218,9 +218,9 @@ class ClientProfileUpdateView(LoginRequiredMixin, UpdateView):
 
 class CustomUserUpdateView(LoginRequiredMixin, UpdateView):
     model = CustomUser
-    fields = ['first_name', 'last_name', 'email']  
+    fields = ['first_name', 'last_name', 'email']
     template_name = 'accessClient/modifiercompteclient.html'
-    success_url = reverse_lazy('mesdossiersclient')  
+    success_url = reverse_lazy('mesdossiersclient')
 
     def get_object(self, queryset=None):
         return get_object_or_404(CustomUser, pk=self.request.user.pk)
@@ -239,7 +239,7 @@ class CustomUserUpdateView(LoginRequiredMixin, UpdateView):
             'class': 'form-control',
             'placeholder': 'Email'
         })
-        
+
         return form
 
 
@@ -255,7 +255,7 @@ class ClientConnecterDetailView(LoginRequiredMixin, DetailView):
 
 
 
-### voir les detail d'un dossier 
+### voir les detail d'un dossier
 
 # from django.views.generic import DetailView
 # from django.contrib.auth.mixins import LoginRequiredMixin
